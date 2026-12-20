@@ -1,0 +1,7 @@
+{
+ "brand":"ShiftKind",
+ "networks":[{"name":"shiftkind","front_man":"coordinator","hocon":"./shiftkind.network.json","description":"Allocate volunteers and identify coverage gaps","sample_queries":["Which shifts need more volunteers?","Explain why this plan is fair."]}],
+ "llm_router":{"base_url":"https://api.openai.com/v1","mock":false,"byok_router":"https://api.openai.com/v1"},
+ "allowed_peers":[],"peer_policy":{"mode":"closed","deny_origins":[]},
+ "actions":{"version":1,"module":"./site-actions.js","agentTools":["coverage"]}
+}

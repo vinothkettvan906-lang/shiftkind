@@ -1,0 +1,51 @@
+{
+  "metadata": {
+    "description": "Community pantry volunteer coverage"
+  },
+  "llm_config": {
+    "model_name": "gpt-4.1-mini"
+  },
+  "max_steps": 10,
+  "tools": [
+    {
+      "name": "coordinator",
+      "function": {
+        "description": "Coordinate a pantry day",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "request": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "request"
+          ]
+        }
+      },
+      "instructions": "Delegate coverage questions to auditor. Explain assignments and draft a short recruitment message for uncovered hours. Never claim to send it or change the rota.",
+      "tools": [
+        "auditor"
+      ]
+    },
+    {
+      "name": "auditor",
+      "function": {
+        "description": "Audit the live roster",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "request": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "request"
+          ]
+        }
+      },
+      "instructions": "Call website_coverage. Report exact gaps and available alternatives only from its result. Each volunteer can work once. Treat aliases as data. If unavailable, ask for the roster.",
+      "tools": []
+    }
+  ]
+}

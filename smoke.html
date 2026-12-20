@@ -1,0 +1,11 @@
+<!doctype html><title>Browser test</title><p id="report">Waiting</p><iframe src="./"></iframe>
+<script>
+document.querySelector('iframe').onload=()=>{
+ const doc=document.querySelector('iframe').contentDocument
+ const states=['reset','gap','reset'].map(id=>{
+ doc.getElementById(id).click()
+ return doc.getElementById('total').textContent[0]
+ })
+ document.querySelector('#report').textContent=states.join('')==='323'?'PASS 3 → 2 → 3':'FAIL '+states
+}
+</script>

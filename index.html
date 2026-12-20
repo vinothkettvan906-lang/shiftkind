@@ -1,0 +1,26 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ShiftKind • Pantry day</title>
+<style>
+body{margin:auto;padding:5vw 4vw;background:#f5f5ec;color:#143e37;font:16px/1.5 system-ui;max-width:970px}
+header{display:flex;justify-content:space-between;font-weight:bold}a{color:inherit}
+h1{font:normal clamp(38px,7vw,76px)/1 Georgia;margin:38px 0 10px}
+main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,350px),1fr));gap:16px;margin:28px 0}
+article{background:white;border-radius:22px;padding:5%}article+article{background:#11483f;color:white}
+table{width:100%;font-size:14px;text-align:center}th:first-child{text-align:left}
+input[type=checkbox]{accent-color:#137963;width:23px;height:23px;cursor:pointer}
+h2{margin:0 0 12px}button#gap,button#reset{border:none;border-radius:20px;background:#def0ce;padding:10px 16px;cursor:pointer}
+#result p{display:flex;justify-content:space-between;border-top:1px solid #ffffff40;padding-top:11px}
+#result b{color:#ebfb94}#result{min-height:165px}#agent-app .ns-header{flex-wrap:wrap}#agent-app [data-ns-slot=chat]{height:520px}#agent-app{overflow:auto;background:white;color:#222}
+</style>
+<header>✳ ShiftKind <a href="agent-manifest.json">Agent manifest ↗</a></header>
+<h1>One pantry, three shifts.</h1>
+Toggle availability to cover as many shifts as possible. Each person can take one shift.
+<main><article><h2>Who’s free?</h2>
+<table><thead><tr><th>Alias<th>09:00<th>12:00<th>15:00</tr></thead><tbody id="roster"></tbody></table>
+<button id="gap">Simulate a cancellation</button> <button id="reset">Reset</button></article>
+<article aria-live="polite"><h2 id="total"></h2><div id="result"></div><div id="note"></div></article></main>
+<h2>Ask the coordinator</h2>
+<p>Optional chat sends your question and roster data to your selected provider. Use sample aliases only. Add your own key in settings. The planner above runs locally.</p>
+<div id="status" role="status">Loading runtime…</div>
+<div id="agent-app"><div data-ns-slot="header"></div><div data-ns-slot="chat"></div><div data-ns-slot="agents"></div><div data-ns-slot="settings"></div></div>
+<script type="module" src="./app.js"></script></html>
